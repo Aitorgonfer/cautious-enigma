@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+
+  # ── BACKEND (Flask) ──────────────────────────────────────────────────────
+  api:
+    build: ./backend
+    ports:
+      - "5000:5000"       # Expone el puerto para poder probar la API directamente
+    volumes:
+      - ./backend:/app    # Hot-reload durante el desarrollo
+    environment:
+      - FLASK_ENV=development
+    restart: unless-stopped
+
+  # ── FRONTEND (Nginx) ─────────────────────────────────────────────────────
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"         # Accede a la app en http://localhost:8080
+    volumes:
+      - ./frontend:/usr/share/nginx/html          # Archivos estáticos
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf  # Config con proxy
+    depends_on:
+      - api               # Espera a que el backend esté listo
+    restart: unless-stopped

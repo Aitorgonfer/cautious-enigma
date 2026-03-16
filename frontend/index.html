@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Botica del Alquimista</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #9b4dca;
+            --primary-hover: #7b2fa8;
+            --gold: #f0c040;
+            --gold-dark: #a07010;
+            --bg-dark: #0d0d1a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #22223b;
+            --border-magic: rgba(155, 77, 202, 0.4);
+            --text-muted: #8888aa;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(90, 30, 150, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(30, 10, 80, 0.2) 0%, transparent 50%);
+            font-family: 'Lato', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ── NAV ────────────────────────────── */
+        nav.container-fluid {
+            background: rgba(13, 13, 26, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-magic);
+            padding: .8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold) !important;
+            text-decoration: none;
+            text-shadow: 0 0 20px rgba(240,192,64,0.5);
+        }
+
+        #user-status {
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(240,192,64,0.1);
+            border: 1px solid rgba(240,192,64,0.3);
+            border-radius: 20px;
+            padding: .25rem .8rem;
+            font-size: .9rem;
+        }
+
+        /* ── SECCIONES ───────────────────────── */
+        .section-hero {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .section-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(240,192,64,0.4);
+            margin-bottom: .5rem;
+        }
+
+        .section-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* ── AUTH ────────────────────────────── */
+        #auth-section {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        #auth-section .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-magic);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        #auth-section h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        #auth-section input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(155,77,202,0.3);
+            border-radius: 8px;
+            color: #fff;
+            transition: border-color .2s;
+        }
+
+        #auth-section input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(155,77,202,0.2);
+        }
+
+        #auth-section button[type="submit"] {
+            width: 100%;
+            background: linear-gradient(135deg, #7b2fa8, #9b4dca);
+            border: none;
+            border-radius: 8px;
+            padding: .9rem;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: .5px;
+            transition: all .2s;
+            cursor: pointer;
+        }
+
+        #auth-section button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(155,77,202,0.5);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-muted);
+            font-size: .9rem;
+        }
+
+        .auth-switch a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+        /* ── SHOP ────────────────────────────── */
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .shop-header h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin: 0;
+        }
+
+        .grid-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-magic);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(155,77,202,0.3);
+            border-color: var(--primary);
+        }
+
+        .product-icon {
+            font-size: 3.5rem;
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(155,77,202,0.1), rgba(90,30,150,0.2));
+            border-bottom: 1px solid var(--border-magic);
+        }
+
+        .product-body {
+            padding: 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: #e0d0ff;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: .85rem;
+            flex: 1;
+            margin-bottom: .8rem;
+            line-height: 1.4;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.05rem;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #7b2fa8, #9b4dca);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            padding: .45rem 1.1rem;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(155,77,202,0.5);
+        }
+
+        /* ── INVENTARIO ─────────────────────── */
+        #my-purchases-section h2, #sell-section h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        #purchases-table {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-magic);
+            width: 100%;
+        }
+
+        #purchases-table thead th {
+            background: rgba(155,77,202,0.15);
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: .85rem;
+            padding: .8rem 1rem;
+            text-align: left;
+        }
+
+        #purchases-table tbody td {
+            padding: .75rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #ccc;
+        }
+
+        /* ── VENDER ──────────────────────────── */
+        .sell-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-magic);
+            border-radius: 14px;
+            padding: 2rem;
+            max-width: 500px;
+        }
+
+        .sell-card input, .sell-card textarea {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(155,77,202,0.3);
+            border-radius: 8px;
+            color: #fff;
+        }
+
+        .sell-card button[type="submit"] {
+            background: linear-gradient(135deg, #c0a000, #f0c040);
+            color: #1a1a2e;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: .8rem 2rem;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .sell-card button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(240,192,64,0.4);
+        }
+
+        /* ── TABS NAV (shop/purchases/sell) ──── */
+        .tab-nav {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-magic);
+            padding-bottom: .5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: .95rem;
+            padding: .4rem .9rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: .2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: rgba(155,77,202,0.2);
+            color: #e0d0ff;
+        }
+
+        /* ── MISC ────────────────────────────── */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state .emoji { font-size: 3rem; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="container-fluid">
+        <ul>
+            <li><a href="#" class="nav-brand">🧪 La Botica del Alquimista</a></li>
+        </ul>
+        <ul id="nav-visitor">
+            <li><a href="#" id="link-login">Login</a></li>
+            <li><a href="#" id="link-register">Registro</a></li>
+        </ul>
+        <ul id="nav-user" style="display:none;">
+            <li><span id="user-status"></span></li>
+            <li><a href="#" onclick="logout()" class="secondary">✖ Salir</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <!-- ── AUTH ── -->
+        <section id="auth-section">
+            <div class="section-hero">
+                <h1>⚗️ La Botica del Alquimista</h1>
+                <p>Pociones, pergaminos y espadas para el aventurero exigente</p>
+            </div>
+            <div class="auth-card">
+                <div id="auth-form-container"></div>
+            </div>
+        </section>
+
+        <!-- ── SHOP ── -->
+        <section id="shop-section" style="display:none;">
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('shop')">🏪 Tienda</button>
+                <button class="tab-btn" onclick="switchTab('purchases')">🎒 Mi Inventario</button>
+                <button class="tab-btn" onclick="switchTab('sell')">💼 Vender</button>
+            </div>
+
+            <div id="tab-shop">
+                <div class="shop-header">
+                    <h2>Catálogo de Objetos Mágicos</h2>
+                </div>
+                <div id="product-list" class="grid-products"></div>
+            </div>
+
+            <div id="tab-purchases" style="display:none;">
+                <h2>🎒 Tu Inventario</h2>
+                <table id="purchases-table">
+                    <thead>
+                        <tr>
+                            <th>Objeto</th>
+                            <th>Precio pagado</th>
+                            <th>Fecha de compra</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchases-list"></tbody>
+                </table>
+            </div>
+
+            <div id="tab-sell" style="display:none;">
+                <h2>💼 Poner Objeto a la Venta</h2>
+                <div class="sell-card">
+                    <form onsubmit="handleSell(event)">
+                        <label>Nombre del Objeto</label>
+                        <input type="text" id="sell-name" placeholder="Ej: Poción de Velocidad" required>
+                        <label>Descripción</label>
+                        <textarea id="sell-desc" placeholder="¿Qué hace este objeto mágico?"></textarea>
+                        <label>Precio (Oro)</label>
+                        <input type="number" id="sell-price" placeholder="Ej: 30" min="1" required>
+                        <button type="submit">✨ Publicar en la Botica</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align:center;padding:1.5rem;color:#555;font-size:.8rem;border-top:1px solid #111;margin-top:3rem;">
+        ⚗️ Hackathon DAM/DAW · La Botica del Alquimista
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
